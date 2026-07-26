@@ -1,11 +1,11 @@
 {
   "resource_pack_name": "collecteverything",
   "texture_name": "atlas.terrain",
-  "padding": 8,
-  "num_mip_levels": 4,
+  "padding": 0,
+  "num_mip_levels": 1,
   "texture_data": {
     "checklist": {
-      "textures": "textures/items/checklist"
+      "textures": "textures/blocks/checklist"
     }
   }
 }
