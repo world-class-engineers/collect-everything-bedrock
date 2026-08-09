@@ -8,6 +8,7 @@ export const EXCLUDED_ENTITIES = [
   "minecraft:chest_boat",
   "minecraft:chest_minecart",
   "minecraft:command_block_minecart",
+  "minecraft:cushion",
   "minecraft:dragon_fireball",
   "minecraft:egg",
   "minecraft:ender_crystal",
