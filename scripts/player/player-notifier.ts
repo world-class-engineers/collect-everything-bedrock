@@ -4,6 +4,7 @@ import { Logger } from "../shared/logging/logger";
 import { QUEUE_PROCESSING_INTERVAL_TICKS } from "../shared/ticks";
 import { inject, Lifecycle, scoped } from "tsyringe";
 import { PLAYER_TOKEN, SYSTEM_TOKEN } from "../shared/global-tokens";
+import { PlayerSettingsService } from "./player-settings";
 
 export function messageDurationTicks(message: string) {
   const length = message.length;
@@ -26,7 +27,8 @@ export class PlayerNotifier implements Disposable {
   constructor(
     @inject(Logger) private readonly logger: Logger,
     @inject(PLAYER_TOKEN) private readonly player: Player,
-    @inject(SYSTEM_TOKEN) private readonly system: System
+    @inject(SYSTEM_TOKEN) private readonly system: System,
+    @inject(PlayerSettingsService) private readonly playerSettings: PlayerSettingsService
   ) {}
 
   toast(message: string) {
@@ -66,7 +68,7 @@ export class PlayerNotifier implements Disposable {
         case "title":
           this.player.onScreenDisplay.setTitle(message.content, { stayDuration: duration } as TitleDisplayOptions);
       }
-      if (message.content) {
+      if (message.content && this.playerSettings.get().playSound) {
         this.player.runCommand(`playsound random.toast @p`);
       }
     }

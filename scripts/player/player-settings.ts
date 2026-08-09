@@ -18,6 +18,7 @@ export const DIFFICULTY_FROM_INDEX: Record<number, DifficultyLevel> = {
 export interface PlayerSettings {
   difficulty: DifficultyLevel;
   activeCategory: string;
+  playSound: boolean;
 }
 
 const STORAGE_KEY = NAMESPACE + ":settings";
@@ -27,6 +28,7 @@ const defaultSettings = () =>
   ({
     difficulty: "basic",
     activeCategory: "everything",
+    playSound: true,
   }) as PlayerSettings;
 
 @singleton()

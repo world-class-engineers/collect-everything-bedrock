@@ -1,7 +1,7 @@
 import { inject, Lifecycle, scoped } from "tsyringe";
 import type { Player } from "@minecraft/server";
 import { PLAYER_TOKEN } from "../../shared/global-tokens";
-import { DifficultyLevel, PlayerSettingsService, WorldSettingsService } from "../player-settings";
+import { DifficultyLevel, PlayerSettings, PlayerSettingsService, WorldSettingsService } from "../player-settings";
 import { DDUI, DDUI_TOKEN } from "../../ui/ui.tokens";
 import { Logger } from "../../shared/logging/logger";
 import { DARK_RED, RESET } from "../../shared/format-codes";
@@ -24,6 +24,10 @@ export class SettingsModal {
     const worldDifficulty = this.worldSettings.getWorldDifficulty();
 
     const difficulty = new this.ddui.ObservableNumber(options.indexOf(currentSettings.difficulty), {
+      clientWritable: true,
+    });
+
+    const playSoundToggle = new this.ddui.ObservableBoolean(currentSettings.playSound, {
       clientWritable: true,
     });
 
@@ -68,16 +72,24 @@ export class SettingsModal {
     }
 
     form.spacer().spacer().divider();
+    form.header("Notifications");
+    form.toggle("Play sound on collection", playSoundToggle, {
+      description: "Plays a sound effect when you collect a new item.",
+    } as any);
 
     try {
       await form.show();
+      const updated: Partial<PlayerSettings> = {
+        playSound: playSoundToggle.getData(),
+      };
       if (!worldDifficulty) {
         const difficultyLevel = difficulty.getData();
-        this.playerSettings.change({
-          ...this.playerSettings.get(),
-          difficulty: options[difficultyLevel],
-        });
+        updated.difficulty = options[difficultyLevel];
       }
+      this.playerSettings.change({
+        ...this.playerSettings.get(),
+        ...updated,
+      });
     } catch (e) {
       this.logger.debug(e);
     }
