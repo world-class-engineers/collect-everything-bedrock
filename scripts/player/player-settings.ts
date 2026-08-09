@@ -76,9 +76,9 @@ export class PlayerSettingsService {
   get() {
     const worldDifficulty = this.worldSettings.getWorldDifficulty();
     if (worldDifficulty) {
-      return { ...this.settings, difficulty: worldDifficulty };
+      return { ...defaultSettings(), ...this.settings, difficulty: worldDifficulty };
     }
-    return this.settings;
+    return { ...defaultSettings(), ...this.settings };
   }
 
   change(settings: PlayerSettings) {
