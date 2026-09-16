@@ -3,6 +3,14 @@
   "version": "26.50.0",
   "productName": "Collect Everything!",
   "description": "Inspired by Knarfy's Collect Everything mod for Java Edition, this add-on allows you to collect everything in Minecraft Bedrock Edition.",
+  "main": "scripts/main.ts",
+  "files": [
+    "scripts",
+    "behavior_packs",
+    "resource_packs",
+    "tsconfig.json",
+    "package.json"
+  ],
   "private": true,
   "license": "MIT",
   "scripts": {
@@ -22,8 +30,8 @@
   },
   "dependencies": {
     "@minecraft/math": "2.4.0",
-    "@minecraft/server": "2.8.0",
-    "@minecraft/server-ui": "2.1.0",
+    "@minecraft/server": "2.10.0",
+    "@minecraft/server-ui": "2.2.0",
     "change-case": "^5.4.4",
     "mcbe-item-ids": "^0.1.1",
     "reflect-metadata": "^0.2.2",

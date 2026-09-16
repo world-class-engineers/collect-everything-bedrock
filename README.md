@@ -86,7 +86,7 @@ Bedrock add-ons have to run on everything from high-end PCs to mobile phones. Th
 
 **Where are the badge rewards?**
 
-Coming soon! Awarding a trophy or badge for completing an entire category at a certain difficulty level is on the roadmap. Stay tuned.
+Trophies and badge rewards are part of **Collect Everything! Ultimate** — the paid edition with extra themes, advanced stats, and minigame modes. See below for details.
 
 **Can I share progress with friends like Java's Together mode?**
 
@@ -110,7 +110,7 @@ Yes! Open the settings modal through the collection browser or `/collecteverythi
 
 **Will this work with other add-ons?**
 
-We've tried to make it compatible! Items from other add-ons will be tracked, but they'll show up with the unknown texture icon in the collection browser - Bedrock's APIs don't give us a way to render arbitrary item textures. We're looking into letting admins configure how those show up, so stay tuned.
+We've tried to make it compatible! Items from other add-ons will be tracked, but they'll show up with the unknown texture icon in the collection browser - Bedrock's APIs don't give us a way to render arbitrary item textures. Admin-configurable texture mapping for unknown items is planned for the Ultimate edition.
 
 **Is my progress saved if I leave the world?**
 
@@ -123,6 +123,10 @@ Yes! The project is open-source at [github.com/world-class-engineers/collect-eve
 ## Active Development
 
 This add-on is actively being improved, fully open-source, and built with care for the community. Bugs are squashed quickly, and new features are always on the way. Contributions, ideas, and feedback are always welcome - head over to [github.com/world-class-engineers/collect-everything-bedrock](https://github.com/world-class-engineers/collect-everything-bedrock) to open an issue or submit a pull request. If you'd like to support the project directly, you can sponsor development at [github.com/sponsors/joeskeen](https://github.com/sponsors/joeskeen) - sponsors even get a special shout-out in an upcoming in-game easter egg!
+
+## Collect Everything! Ultimate
+
+Looking for trophies, themes, advanced stats, and minigame modes (competitive races, cooperative challenges, bingo)? **Collect Everything! Ultimate** is the paid edition, coming soon to the Bedrock Marketplace. It bundles everything this add-on does, plus a substantial set of additional features, 3D models, and quality-of-life improvements.
 
 ## Shout-Outs
 
