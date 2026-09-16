@@ -6,7 +6,7 @@ import { EXCLUDED_ITEMS } from "./item-exclusions";
 import { DifficultyLevel } from "../../player/player-settings";
 import { ITEM } from "../../player/collection-constants";
 import type { Registry, Thing } from "../registry";
-import { detectExperimentalItemState, getItemTexture } from "./item-texture";
+import { getItemTexture } from "./item-texture";
 import { IdentifyItem } from "./identify-item";
 import { createItemVariantCounter } from "./item-variants";
 
@@ -15,19 +15,11 @@ export class ItemRegistry implements Registry<ItemStack> {
   readonly key = ITEM;
 
   getIcon(): string | number {
-    return getItemTexture(
-      "minecraft:diamond",
-      false,
-      this._customItemCount,
-      this._experimentalItemShift,
-      this._experimentalToggleEnabled
-    );
+    return getItemTexture("minecraft:diamond", false, this._customItemCount);
   }
 
   private _initialized = false;
   private _customItemCount = 0;
-  private _experimentalItemShift = 0;
-  private _experimentalToggleEnabled = false;
   private items: string[] = [];
   private variantCounter = createItemVariantCounter();
   private allItemVariants = new Set<string>();
@@ -44,9 +36,6 @@ export class ItemRegistry implements Registry<ItemStack> {
       const allItemTypes = this.itemTypes.getAll();
       this.items = allItemTypes.map((i) => i.id).filter((i) => !EXCLUDED_ITEMS.includes(i));
       this._customItemCount = allItemTypes.map((i) => i.id).filter((i) => !i.startsWith("minecraft:")).length;
-      const experimentalState = detectExperimentalItemState(this.itemTypes);
-      this._experimentalItemShift = experimentalState.fullyEnabled ? 0 : experimentalState.count;
-      this._experimentalToggleEnabled = experimentalState.fullyEnabled;
       for (const id of this.items) {
         for (const variant of this.variantCounter.enumerateItemVariants(id)) {
           this.allItemVariants.add(variant);
@@ -59,16 +48,6 @@ export class ItemRegistry implements Registry<ItemStack> {
   customItemCount() {
     this.ensureInitialized();
     return this._customItemCount;
-  }
-
-  experimentalItemShift() {
-    this.ensureInitialized();
-    return this._experimentalItemShift;
-  }
-
-  experimentalToggleEnabled() {
-    this.ensureInitialized();
-    return this._experimentalToggleEnabled;
   }
 
   identify(itemStack: ItemStack): string[] {
@@ -169,13 +148,7 @@ export class ItemRegistry implements Registry<ItemStack> {
   resolveTexture(id: string): string | number {
     this.ensureInitialized();
     const rawId = id.includes(";") ? id.split(";")[1] : id;
-    const textureId = getItemTexture(
-      rawId,
-      false,
-      this._customItemCount,
-      this._experimentalItemShift,
-      this._experimentalToggleEnabled
-    );
+    const textureId = getItemTexture(rawId, false, this._customItemCount);
     return textureId;
   }
 }
